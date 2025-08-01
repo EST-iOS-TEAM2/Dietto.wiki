@@ -177,3 +177,4 @@ ModelActor에는 `nonisolated public var unownedExecutor: UnownedSerialExecutor 
 그래서 여전히 미스테리다.. 왜 이 프로젝트는 시뮬, 실 기기 모두 백그라운드에서 잘 돌았는가..
 
 * 다른 친구의 기기로 실행해보니 Background Thread에서 초기화 하지 않으면 Main Thread에 할당되는 정상적인 모습 확인. (내 기기가 이상한 거 같다)
+* 참고로 SwiftData는 auto save가 된다고 했지만, Background Thread에서는 안된다. 그래서 꼭 context.save() 명시 해줘야함
