@@ -139,8 +139,9 @@ NOPE<br/>
 **그렇다면 마지막으로 Background Thread 동작이 보장되는 이유도 알아보자.**
 
 ModelActor에는 `nonisolated public var unownedExecutor: UnownedSerialExecutor { get }` <- 이 변수가 존재한다. (executor로 부르겠음)<br/>
-이 executor는 ModelActor가 사용하는 실행 컨텍스트다 (사실 Actor라면 기본적으로 가지고 있음)
-처음 초기화 시점에 있는 executor를 캡처해 그걸 기반으로 자신의 Serial Executor를 정의하게 되는데, 이때 Background Thread에서 초기화 된다면 executor는 내 작업을 이 곳에서 실행해야 한다! 라고 알게되고, 이 후 작업요청이 들어오면 executor는 실행할 Thread를 결정해 동작하게된다.
+이 executor는 ModelActor가 사용하는 실행 컨텍스트다 (사실 Actor라면 기본적으로 가지고 있음)<br/>
+처음 초기화 시점에 있는 executor를 캡처해 그걸 기반으로 자신의 Serial Executor를 정의하게 되는데,<br/>
+이때 Background Thread에서 초기화 된다면 executor는 내 작업을 이 곳에서 실행해야 한다! 라고 알게되고, 이 후 작업요청이 들어오면 executor는 실행할 Thread를 결정해 동작하게된다.
 
 > 사실 Executor라는게 생소하지만, Task도 자신만의 Executor를 가지고있다.
 > Task를 사용하면 런타임에서 적절한 Thread pool에 executor를 선택해 실행하게 된다.
