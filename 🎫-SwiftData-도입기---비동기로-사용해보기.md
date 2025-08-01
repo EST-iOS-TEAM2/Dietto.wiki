@@ -111,7 +111,8 @@ actor AnotherStorageRepositoryImpl<T: PersistentModel>: AnotherStorageRepository
 }
 ```
 
-ModelActor 매크로에는 ModelContext와 Executor가 존재해 따로 Context를 선언을 하지 않아도 된다.<br/>
+ModelActor 매크로에는 ModelContext와 Executor가 존재해 따로 Context를 선언을 하지 않아도 된다.
+
 그냥 Container만 잘 생성해서 넘겨주면 된다! (아래는 ModelActor 매크로의 본문 중 일부)
 
 ```swift
@@ -129,17 +130,26 @@ extension ModelActor {
 
 여기까지가 비동기 작업을 구현할 수 있는 초석이다.
 그럼 이제 Container를 주입해주고 초기화하여 사용하면 의도한대로 MainThread가 아닌 다른 Thread에서 동작을 할까?<br/>
-NOPE<br/>
+**NOPE**
 
-미자막으로 하나만 해주면 완성이다.<br/>
+미자막으로 하나만 해주면 완성이다.
+
 바로 ModelActor를 초기화 할 때, Background Thread에서 초기화 해준다면 이 후 CRUD 함수를 호출해도 Background Thread에서 동작하는 걸 확인 할 수 있다.
+
+```swift
+Task.detached(priority: .background) { [weak self] in
+    self?.userStorageUsecase = UserStorageUsecaseImpl(storage: AnotherStorageRepositoryImpl<UserDTO>())
+//Container는 Generic을 정의할 때 자동으로 초기화 후 주입되게 했습니다. (ModelActor 매크로 사용하기 부분 코드 참조)
+}
+```
 
 <img width="1512" height="982" alt="스크린샷 2025-06-01 22 24 14" src="https://github.com/user-attachments/assets/b8bf695d-b033-4204-b543-15b03354f9c7" />
 
 **그렇다면 마지막으로 Background Thread 동작이 보장되는 이유도 알아보자.**
 
 ModelActor에는 `nonisolated public var unownedExecutor: UnownedSerialExecutor { get }` <- 이 변수가 존재한다. (executor로 부르겠음)<br/>
-이 executor는 ModelActor가 사용하는 실행 컨텍스트다 (사실 Actor라면 기본적으로 가지고 있음)<br/>
+이 executor는 ModelActor가 사용하는 실행 컨텍스트다 (사실 Actor라면 기본적으로 가지고 있음)
+
 처음 초기화 시점에 있는 executor를 캡처해 그걸 기반으로 자신의 Serial Executor를 정의하게 되는데,<br/>
 이때 Background Thread에서 초기화 된다면 executor는 내 작업을 이 곳에서 실행해야 한다! 라고 알게되고, 이 후 작업요청이 들어오면 executor는 실행할 Thread를 결정해 동작하게된다.
 
