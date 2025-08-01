@@ -158,9 +158,12 @@ ModelActor에는 `nonisolated public var unownedExecutor: UnownedSerialExecutor 
 > ModelActor가 Task에서 초기화되면 Task 가지고 있는 executor를 기반으로 Actor's executor도 구성되는것!
 
 ### Ref
-[Concurrency of SwiftData, by Donny Wals](https://www.youtube.com/watch?v=VG4oCnQ0bfw)
 
 [UnownedSerialExecutor Apple dev docs](https://developer.apple.com/documentation/swift/unownedserialexecutor)
+
+[ModelActor Apple dev docs](https://developer.apple.com/documentation/swiftdata/modelactor)
+
+[Concurrency of SwiftData, by Donny Wals](https://www.youtube.com/watch?v=VG4oCnQ0bfw)
 
 [Power of ModelActor in SwiftData](https://syed4asad4.medium.com/power-of-modelactor-in-swiftdata-0053651261bb)
 
